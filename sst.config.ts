@@ -4,7 +4,11 @@ export default $config({
   app(input) {
     return {
       name: "food-access-points",
+      state: {
+        retention: 30,
+      },
       removal: input?.stage === "production" ? "retain" : "remove",
+      protect: input?.stage === "production",
       home: "aws",
     };
   },
