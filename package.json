@@ -29,7 +29,7 @@
   "dependencies": {
     "@leeoniya/ufuzzy": "^1.0.19",
     "leaflet": "^1.9.4",
-    "lucide-react": "^1.78.0",
+    "lucide-react": "^1.88.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-leaflet": "^5.0.0",
