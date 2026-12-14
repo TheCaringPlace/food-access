@@ -10,11 +10,21 @@ export default $config({
       removal: input?.stage === "production" ? "retain" : "remove",
       protect: input?.stage === "production",
       home: "aws",
+      providers: {
+        cloudflare: "6.15.0",
+      },
     };
   },
   async run() {
     const site = new sst.aws.StaticSite("FoodAccessPoints", {
-      ...($app.stage === "production" ? { domain: "food-access.thecaringplace.info" } : {}),
+      ...($app.stage === "production"
+        ? {
+            domain: {
+              name: "food-access.thecaringplace.info",
+              dns: sst.cloudflare.dns(),
+            },
+          }
+        : {}),
       build: {
         command: "pnpm run build",
         output: "dist",
