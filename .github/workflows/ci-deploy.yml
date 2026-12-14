@@ -86,6 +86,9 @@ jobs:
 
       - name: Deploy production
         run: pnpm exec sst deploy --stage production
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_DEFAULT_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_DEFAULT_ACCOUNT_ID }}
 
   deploy-preview:
     name: Deploy PR preview
@@ -127,6 +130,9 @@ jobs:
 
       - name: Deploy PR preview
         run: pnpm exec sst deploy --stage "PR-${{ github.event.number }}"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_DEFAULT_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_DEFAULT_ACCOUNT_ID }}
 
   automerge:
     name: Auto-merge Dependabot updates
